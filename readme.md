@@ -26,7 +26,7 @@ una vez generado el token copiarlo en el Auth>Bearer de cada peticion post put y
     GET /api/products:id producto especifico
 
 # Metodos con autenticacion
-//crea un producto, el body puede ser solo con los datos a modificar, los datos faltantes no se modifican
+//crea un producto, 
 
         Metodo: POST 
         Endpoint: /api/products
@@ -45,7 +45,7 @@ una vez generado el token copiarlo en el Auth>Bearer de cada peticion post put y
         Endpoint: /api/products/:id 
         Auth/Bearer:  TOKEN 
 
-//modifica un producto
+//modifica un producto, el body puede ser solo con los datos a modificar, los datos faltantes no se modifican
 
         Metodo: PUT 
         Endpoint: /api/products/:id 
