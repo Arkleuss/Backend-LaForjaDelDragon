@@ -33,11 +33,15 @@ export const createProduct = async (req, res) => {
 
 export const updateProduct = async (req, res) => {
     const { id } = req.params;
-    const { nombre, precio, imagen, categoria, descripcion } = req.body;
-    if (!nombre || !precio || !imagen || !categoria || !descripcion) {
-        return res.status(400).json({ message: "Todos los campos son obligatorios" });
+    const product = await getProductByIdM(id);    
+    const productChanges = req.body;
+    if (!productChanges.nombre && !productChanges.precio && !productChanges.imagen && !productChanges.categoria && !productChanges.descripcion) {
+        return res.status(400).json({ message: "Al menos un campo debe ser proporcionado" });
     }
-    const updatedProduct = await updateProductM(id, { nombre, precio, imagen, categoria, descripcion });
+    for (const key in productChanges) {
+        product[key] = productChanges[key];
+    }
+    const updatedProduct = await updateProductM(id, product);
     if (updatedProduct) {
         res.json(updatedProduct);
     } else {

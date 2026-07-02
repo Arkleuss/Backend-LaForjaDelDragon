@@ -11,7 +11,8 @@ Api de productos para pagina de venta de productos.
 # Forma de autenticacion 
     Metodo: POST 
     Endpoint: /api/auth/login 
-    Body: {email: "user@example.com",password: "password123"}
+    Body: { "email": "user@example.com", "password": "password123"}
+
 
 una vez generado el token copiarlo en el Auth>Bearer de cada peticion post put y delete a /api/products
 
@@ -25,7 +26,7 @@ una vez generado el token copiarlo en el Auth>Bearer de cada peticion post put y
     GET /api/products:id producto especifico
 
 # Metodos con autenticacion
-//crea un producto
+//crea un producto, el body puede ser solo con los datos a modificar, los datos faltantes no se modifican
 
         Metodo: POST 
         Endpoint: /api/products

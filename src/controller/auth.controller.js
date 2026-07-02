@@ -6,6 +6,11 @@ const defaultUser = {
 
 
 export const login = async (req, res) => {
+    if (!req.body.email || !req.body.password) {
+        console.log(req.body);
+        console.log(req.body.email);
+        return res.status(400).json({ message: "Faltan credenciales" });
+    }
     const { email, password } = req.body;
     if (email !== defaultUser.email || password !== defaultUser.password) {
         return res.status(401).json({ message: "Credenciales inválidas" });

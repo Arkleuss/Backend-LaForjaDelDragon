@@ -7,17 +7,25 @@ import authRouter from './src/routes/auth.router.js';
 const app = express();
 
 
-app.use(express.json());
-app.use("/api/auth", authRouter);
-app.use("/api/products", productsRouter);
 app.use(cors());
+
+app.use(express.json());
+
+
 
 app.get('/', (req, res) => {
     res.send('La Forja del Dragón');
 });
 
+app.use("/api/auth", authRouter);
+app.use("/api/products", productsRouter);
+
 app.get("/up", (req, res) => {
-    res.json({ status: "OK", message: "Servidor UP" });
+    res.json({ status: "OK", message: "Servidor Activo" });
+});
+
+app.use((req, res) => {
+    res.status(404).json({ error: "Ruta no encontrada" });
 });
 
 export default app;
