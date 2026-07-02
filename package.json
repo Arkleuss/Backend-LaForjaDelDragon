@@ -1,0 +1,29 @@
+{
+  "name": "laforjadeldragonbackend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "seed": "node ./src/seeders/products.seeders.js"
+  },
+  "keywords": [],
+  "author": "Leandro Figliolia",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "firebase": "^12.14.0",
+    "jest": "^30.4.2",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2"
+  }
+}
